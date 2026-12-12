@@ -34,15 +34,15 @@ export type EducationItem = {
 };
 
 export const profile = {
-  name: "Naveen K",
-  initials: "NK",
+  name: "Sanjay Raj D",
+  initials: "SD",
   role: "Software Developer",
   status: "Fresher · open to entry-level roles",
-  location: "Your City, Country", // TODO
-  email: "you@example.com", // TODO
+  location: "Ariyalur, Tamil Nadu", // TODO
+  email: "sanjayraj.d007@gmail.com", // TODO
   links: {
-    github: "https://github.com/your-handle", // TODO
-    linkedin: "https://www.linkedin.com/in/your-handle", // TODO
+    github: "https://github.com/77sanjayraj", // TODO
+    linkedin: "https://www.linkedin.com/in/sanjayraj7/", // TODO
     resume: "/resume.pdf", // TODO: drop your resume into /public/resume.pdf
   },
 
@@ -59,8 +59,8 @@ export const profile = {
   facts: [
     { label: "Status", value: "Fresher, available now" },
     { label: "Focus", value: "Frontend & web development" },
-    { label: "Based in", value: "Your City, Country" }, // TODO
-    { label: "Degree", value: "Your degree, Year" }, // TODO
+    { label: "Based in", value: "Ariyalur, Tamil Nadu" }, // TODO
+    { label: "Degree", value: "Bachelor of Technology" }, // TODO
   ],
 
   skills: [
