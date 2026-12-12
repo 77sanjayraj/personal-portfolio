@@ -1,0 +1,164 @@
+import Hero from "@/components/Hero";
+import ProjectsSection from "@/components/ProjectsSection";
+import SkillsSection from "@/components/SkillsSection";
+import { profile } from "@/content/profile";
+
+const nav = [
+  { href: "#about", label: "About" },
+  { href: "#skills", label: "Skills" },
+  { href: "#projects", label: "Projects" },
+  { href: "#education", label: "Education" },
+  { href: "#contact", label: "Contact" },
+];
+
+function SectionHead({ n, label, title }: { n: string; label: string; title: string }) {
+  return (
+    <header className="mb-12 sm:mb-16">
+      <div className="flex items-center gap-4 font-mono text-xs tracking-widest text-muted uppercase">
+        <span className="text-signal">{n}</span>
+        <span>{label}</span>
+        <span className="h-px flex-1 bg-line" />
+      </div>
+      <h2 className="mt-6 max-w-3xl text-[clamp(2.2rem,5vw,4rem)] leading-[1.02] font-bold tracking-[-0.03em]">
+        {title}
+      </h2>
+    </header>
+  );
+}
+
+export default function Home() {
+  return (
+    <>
+      <nav className="fixed inset-x-0 top-0 z-50 border-b border-line/60 bg-ink/70 backdrop-blur-md">
+        <div className="mx-auto flex h-14 max-w-7xl items-center gap-6 px-6 sm:px-10">
+          <a href="#top" className="font-mono text-sm font-bold">
+            {profile.initials}
+            <span className="text-signal">/</span>
+          </a>
+          <ul className="hidden gap-6 text-sm text-paper/70 md:flex">
+            {nav.map((n) => (
+              <li key={n.href}>
+                <a href={n.href} className="transition-colors hover:text-paper">
+                  {n.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+          <a
+            href="#contact"
+            className="ml-auto flex items-center gap-2 rounded-full border border-phosphor/30 px-3 py-1 font-mono text-[11px] text-phosphor"
+          >
+            <span className="live-dot size-1.5 rounded-full bg-phosphor" />
+            open to work
+          </a>
+        </div>
+      </nav>
+
+      <main>
+        <Hero />
+
+        <section id="about" className="mx-auto max-w-7xl scroll-mt-14 px-6 py-28 sm:px-10 sm:py-36">
+          <SectionHead n="01" label="About" title="Fresh out of the build — and ready to ship." />
+          <div className="grid gap-12 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)]">
+            <div className="space-y-6 text-lg leading-relaxed text-paper/80 sm:text-xl">
+              {profile.about.map((p) => (
+                <p key={p}>{p}</p>
+              ))}
+            </div>
+            <dl className="self-start rounded-2xl border border-line bg-ink-2/60">
+              {profile.facts.map((f, i) => (
+                <div
+                  key={f.label}
+                  className={`flex items-baseline justify-between gap-6 px-6 py-5 ${i ? "border-t border-line" : ""}`}
+                >
+                  <dt className="font-mono text-xs tracking-widest text-muted uppercase">{f.label}</dt>
+                  <dd className="text-right">{f.value}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+        </section>
+
+        <section id="skills" className="mx-auto max-w-7xl scroll-mt-14 px-6 py-28 sm:px-10 sm:py-36">
+          <SectionHead n="02" label="Skills" title="My toolkit, as a keyboard. Go on, press something." />
+          <SkillsSection />
+        </section>
+
+        <section id="projects" className="mx-auto max-w-7xl scroll-mt-14 px-6 py-28 sm:px-10 sm:py-36">
+          <SectionHead n="03" label="Projects" title="Things I've built, on a ring you can spin." />
+          <ProjectsSection />
+        </section>
+
+        <section id="education" className="mx-auto max-w-7xl scroll-mt-14 px-6 py-28 sm:px-10 sm:py-36">
+          <SectionHead n="04" label="Education" title="Where the foundations came from." />
+          <ol className="relative border-l border-line">
+            {profile.education.map((e) => (
+              <li key={e.title + e.period} className="relative pb-12 pl-8 last:pb-0 sm:pl-12">
+                <span className="absolute top-2 -left-[5px] size-2.5 rounded-full bg-signal" />
+                <p className="font-mono text-xs text-muted">{e.period}</p>
+                <h3 className="mt-2 text-2xl font-bold sm:text-3xl">{e.title}</h3>
+                <p className="mt-1 text-phosphor">{e.place}</p>
+                <p className="mt-3 max-w-2xl text-paper/70">{e.detail}</p>
+              </li>
+            ))}
+          </ol>
+        </section>
+
+        <section id="contact" className="mx-auto max-w-7xl scroll-mt-14 px-6 py-28 sm:px-10 sm:py-40">
+          <div className="flex items-center gap-4 font-mono text-xs tracking-widest text-muted uppercase">
+            <span className="text-signal">05</span>
+            <span>Contact</span>
+            <span className="h-px flex-1 bg-line" />
+          </div>
+          <h2 className="mt-10 text-[clamp(2.8rem,9vw,8rem)] leading-[0.9] font-extrabold tracking-[-0.04em]">
+            Looking for a
+            <br />
+            first hire<span className="text-signal">?</span>
+          </h2>
+          <p className="mt-8 max-w-xl text-xl text-paper/75">
+            I&apos;m available for full-time entry-level roles and internships. The fastest way to reach me is email.
+          </p>
+          <div className="mt-10 flex flex-wrap items-center gap-4">
+            <a
+              href={`mailto:${profile.email}`}
+              className="rounded-full bg-signal px-7 py-4 text-lg font-semibold text-ink transition-transform hover:-translate-y-0.5"
+            >
+              {profile.email}
+            </a>
+            <a
+              href={profile.links.github}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="rounded-full border border-paper/25 px-6 py-4 font-semibold transition-colors hover:border-paper"
+            >
+              GitHub ↗
+            </a>
+            <a
+              href={profile.links.linkedin}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="rounded-full border border-paper/25 px-6 py-4 font-semibold transition-colors hover:border-paper"
+            >
+              LinkedIn ↗
+            </a>
+            <a
+              href={profile.links.resume}
+              className="rounded-full border border-paper/25 px-6 py-4 font-semibold transition-colors hover:border-paper"
+            >
+              Résumé ↓
+            </a>
+          </div>
+        </section>
+      </main>
+
+      <footer className="border-t border-line">
+        <div className="mx-auto flex max-w-7xl flex-wrap justify-between gap-4 px-6 py-8 font-mono text-xs text-muted sm:px-10">
+          <span>
+            © {profile.name} · {profile.location}
+          </span>
+          <span>built with Next.js + three.js</span>
+        </div>
+      </footer>
+    </>
+  );
+}

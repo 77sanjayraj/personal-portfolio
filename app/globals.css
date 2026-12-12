@@ -1,0 +1,90 @@
+@import "tailwindcss";
+
+:root {
+  --ink: #0c0d10;
+  --ink-2: #14161b;
+  --line: #262931;
+  --paper: #ece6da;
+  --muted: #8d8a83;
+  --signal: #ff6a2b;
+  --phosphor: #9be7c4;
+}
+
+@theme inline {
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-line: var(--line);
+  --color-paper: var(--paper);
+  --color-muted: var(--muted);
+  --color-signal: var(--signal);
+  --color-phosphor: var(--phosphor);
+  --font-display: var(--font-display), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-mono-code), ui-monospace, monospace;
+}
+
+html {
+  scroll-behavior: smooth;
+  background: var(--ink);
+}
+
+body {
+  background: var(--ink);
+  color: var(--paper);
+  font-family: var(--font-display);
+  /* faint engineering grid */
+  background-image:
+    linear-gradient(to right, rgb(255 255 255 / 0.025) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(255 255 255 / 0.025) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+::selection {
+  background: var(--signal);
+  color: var(--ink);
+}
+
+:focus-visible {
+  outline: 2px solid var(--signal);
+  outline-offset: 3px;
+}
+
+/* Canvases that take horizontal drags but leave vertical scroll to the page */
+.drag-x {
+  touch-action: pan-y;
+  cursor: grab;
+}
+.drag-x:active {
+  cursor: grabbing;
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+.caret {
+  animation: blink 1.1s steps(1) infinite;
+}
+
+@keyframes pulse-dot {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgb(155 231 196 / 0.6);
+  }
+  50% {
+    box-shadow: 0 0 0 6px rgb(155 231 196 / 0);
+  }
+}
+.live-dot {
+  animation: pulse-dot 2s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .caret,
+  .live-dot {
+    animation: none;
+  }
+}
