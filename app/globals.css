@@ -1,13 +1,13 @@
 @import "tailwindcss";
 
 :root {
-  --ink: #0c0d10;
-  --ink-2: #14161b;
-  --line: #262931;
-  --paper: #ece6da;
-  --muted: #8d8a83;
-  --signal: #ff6a2b;
-  --phosphor: #9be7c4;
+  --ink: #070405;
+  --ink-2: #130a0c;
+  --line: #2c1a1d;
+  --paper: #f5edeb;
+  --muted: #a08e8f;
+  --signal: #ff2a3d;
+  --phosphor: #ff8f7e;
 }
 
 @theme inline {
@@ -28,14 +28,69 @@ html {
 }
 
 body {
-  background: var(--ink);
+  /* transparent so the fixed, cursor-following backdrop (<Backdrop />) shows through */
   color: var(--paper);
   font-family: var(--font-display);
-  /* faint engineering grid */
-  background-image:
-    linear-gradient(to right, rgb(255 255 255 / 0.025) 1px, transparent 1px),
-    linear-gradient(to bottom, rgb(255 255 255 / 0.025) 1px, transparent 1px);
+}
+
+/* ---- cursor-following red backdrop ---- */
+.bg-grid,
+.bg-grid-hot {
   background-size: 64px 64px;
+}
+.bg-grid {
+  background-image:
+    linear-gradient(to right, rgb(255 255 255 / 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(255 255 255 / 0.03) 1px, transparent 1px);
+}
+/* the same grid in red, only visible in a circle around the cursor */
+.bg-grid-hot {
+  background-image:
+    linear-gradient(to right, rgb(255 42 61 / 0.45) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(255 42 61 / 0.45) 1px, transparent 1px);
+  mask-image: radial-gradient(280px circle at var(--mx, 70%) var(--my, 40%), #000, transparent 75%);
+}
+.bg-spot {
+  background: radial-gradient(650px circle at var(--mx, 70%) var(--my, 40%), rgb(255 42 61 / 0.17), transparent 60%);
+}
+.bg-blob {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(90px);
+  will-change: transform;
+}
+.bg-blob-a {
+  top: -10%;
+  right: -10%;
+  width: 55vmax;
+  height: 55vmax;
+  background: radial-gradient(circle, rgb(200 16 36 / 0.32), transparent 65%);
+  animation: drift-a 26s ease-in-out infinite alternate;
+}
+.bg-blob-b {
+  bottom: -20%;
+  left: -15%;
+  width: 50vmax;
+  height: 50vmax;
+  background: radial-gradient(circle, rgb(120 8 22 / 0.35), transparent 65%);
+  animation: drift-b 32s ease-in-out infinite alternate;
+}
+@keyframes drift-a {
+  to {
+    transform: translate3d(-18vw, 22vh, 0) scale(1.15);
+  }
+}
+@keyframes drift-b {
+  to {
+    transform: translate3d(22vw, -18vh, 0) scale(0.9);
+  }
+}
+/* glass card, as used on the hero stats */
+.glass {
+  border: 1px solid rgb(255 255 255 / 0.1);
+  background: rgb(20 10 12 / 0.45);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
 }
 
 ::selection {
@@ -69,10 +124,10 @@ body {
 @keyframes pulse-dot {
   0%,
   100% {
-    box-shadow: 0 0 0 0 rgb(155 231 196 / 0.6);
+    box-shadow: 0 0 0 0 rgb(255 143 126 / 0.6);
   }
   50% {
-    box-shadow: 0 0 0 6px rgb(155 231 196 / 0);
+    box-shadow: 0 0 0 6px rgb(255 143 126 / 0);
   }
 }
 .live-dot {
@@ -84,7 +139,18 @@ body {
     scroll-behavior: auto;
   }
   .caret,
-  .live-dot {
+  .live-dot,
+  .bg-blob {
     animation: none;
   }
+}
+
+/* hero portrait: fade every edge into the backdrop */
+.portrait-mask {
+  mask-image:
+    linear-gradient(to right, transparent 0%, #000 32%),
+    linear-gradient(to top, transparent 0%, #000 28%),
+    radial-gradient(ellipse 75% 85% at 62% 40%, #000 50%, transparent 85%);
+  mask-composite: intersect;
+  -webkit-mask-composite: source-in;
 }

@@ -20,7 +20,7 @@ function useCardTexture(project: Project, index: number) {
       ctx.fillStyle = PALETTE.ink2;
       ctx.fillRect(0, 0, w, h);
       // grid
-      ctx.strokeStyle = "rgba(236,230,218,0.05)";
+      ctx.strokeStyle = "rgba(245,237,235,0.05)";
       ctx.lineWidth = 1;
       for (let x = 0; x < w; x += 32) {
         ctx.beginPath();
@@ -63,7 +63,7 @@ function useCardTexture(project: Project, index: number) {
           y += 46;
         }
         if (y > h - 50) break;
-        ctx.strokeStyle = "rgba(155,231,196,0.5)";
+        ctx.strokeStyle = "rgba(255,143,126,0.5)";
         ctx.lineWidth = 2;
         ctx.beginPath();
         ctx.roundRect(x, y, tw, 36, 18);

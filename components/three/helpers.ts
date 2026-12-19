@@ -97,11 +97,60 @@ export function wrapLines(ctx: CanvasRenderingContext2D, text: string, maxWidth:
 }
 
 export const PALETTE = {
-  ink: "#0c0d10",
-  ink2: "#14161b",
-  line: "#262931",
-  paper: "#ece6da",
-  muted: "#8d8a83",
-  signal: "#ff6a2b",
-  phosphor: "#9be7c4",
+  ink: "#070405",
+  ink2: "#130a0c",
+  line: "#2c1a1d",
+  paper: "#f5edeb",
+  muted: "#a08e8f",
+  signal: "#ff2a3d",
+  phosphor: "#ff8f7e",
 };
+
+/**
+ * Writes the (smoothed) pointer position onto `ref` as CSS custom properties:
+ * --mx / --my in px relative to the element, --px / --py normalised to -1…1
+ * across the viewport. Vars live on the element, not :root, so only its
+ * subtree restyles each frame.
+ */
+export function usePointerVars(ref: RefObject<HTMLElement | null>, ease = 0.12) {
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let tx = window.innerWidth * 0.7,
+      ty = window.innerHeight * 0.4;
+    let x = tx,
+      y = ty,
+      raf = 0;
+
+    const write = () => {
+      const r = el.getBoundingClientRect();
+      el.style.setProperty("--mx", `${(x - r.left).toFixed(1)}px`);
+      el.style.setProperty("--my", `${(y - r.top).toFixed(1)}px`);
+      el.style.setProperty("--px", ((x / window.innerWidth) * 2 - 1).toFixed(3));
+      el.style.setProperty("--py", ((y / window.innerHeight) * 2 - 1).toFixed(3));
+    };
+    const tick = () => {
+      x += (tx - x) * ease;
+      y += (ty - y) * ease;
+      write();
+      raf = Math.abs(tx - x) + Math.abs(ty - y) > 0.3 ? requestAnimationFrame(tick) : 0;
+    };
+    const onMove = (e: PointerEvent) => {
+      tx = e.clientX;
+      ty = e.clientY;
+      if (reduce) {
+        x = tx;
+        y = ty;
+        write();
+      } else if (!raf) raf = requestAnimationFrame(tick);
+    };
+
+    write();
+    window.addEventListener("pointermove", onMove, { passive: true });
+    return () => {
+      window.removeEventListener("pointermove", onMove);
+      cancelAnimationFrame(raf);
+    };
+  }, [ref, ease]);
+}

@@ -123,7 +123,7 @@ function Swarm({ formation, pointerActive, reducedMotion, initialsText }: Props)
     const phos = new THREE.Color(PALETTE.phosphor);
     return Array.from({ length: COUNT }, (_, i) => {
       const r = (i * 2654435761) % 100;
-      return r < 12 ? signal : r < 17 ? phos : paper;
+      return r < 34 ? signal : r < 44 ? phos : paper;
     });
   }, []);
 
@@ -150,11 +150,19 @@ function Swarm({ formation, pointerActive, reducedMotion, initialsText }: Props)
     const dt = Math.min(delta, 1 / 30);
     const t = state.clock.elapsedTime;
 
-    // Layout: swarm sits to the right on wide screens, above the text on narrow ones.
+    // Layout: on desktop the swarm floats between the text and the portrait
+    // (which covers the right edge); on tablets it sits right; on phones above the text.
     const aspect = size.width / size.height;
     const wide = aspect > 1.15;
-    const scale = wide ? 1 : Math.min(1, aspect * 1.05);
-    g.position.lerp(new THREE.Vector3(wide ? 1.9 : 0, wide ? 0 : 1.15, 0), 0.1);
+    const desktop = wide && size.width >= 1024;
+    // Half the visible width at z=0 (camera z 6.5, fov 45). On desktop, centre the
+    // swarm in the gap between text and portrait (47–53% across), radius 10–12% of the width.
+    const halfW = 6.5 * Math.tan(THREE.MathUtils.degToRad(22.5)) * aspect;
+    // On narrower laptops the text column is relatively wider, so shift right and shrink.
+    const k = THREE.MathUtils.clamp((size.width - 1024) / 416, 0, 1);
+    const scale = desktop ? Math.min(0.6, ((0.2 + 0.04 * k) * halfW) / 1.75) : wide ? 1 : Math.min(1, aspect * 1.05);
+    const x = desktop ? (0.53 - 0.06 * k - 0.5) * 2 * halfW : wide ? 1.9 : 0;
+    g.position.lerp(new THREE.Vector3(x, desktop ? 0.15 : wide ? 0 : 1.15, 0), 0.1);
     g.scale.setScalar(scale);
     const spin = reducedMotion ? 0 : dt * 0.12;
     g.rotation.y += spin;
