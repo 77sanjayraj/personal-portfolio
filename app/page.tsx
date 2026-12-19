@@ -1,7 +1,6 @@
 import Image from "next/image";
 import Hero from "@/components/Hero";
 import ProjectsSection from "@/components/ProjectsSection";
-import ScrollSequence from "@/components/ScrollSequence";
 import SkillsSection from "@/components/SkillsSection";
 import { profile } from "@/content/profile";
 import photo from "@/public/profile.png";
@@ -60,7 +59,6 @@ export default function Home() {
 
       <main>
         <Hero />
-        <ScrollSequence />
 
         <section id="about" className="mx-auto max-w-7xl scroll-mt-14 px-6 py-28 sm:px-10 sm:py-36">
           <SectionHead n="01" label="About" title="Final year, already building AI that ships." />

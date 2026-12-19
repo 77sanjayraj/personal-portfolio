@@ -139,8 +139,3 @@ body {
   }
 }
 
-
-/* scroll sequence: fade top and bottom edges into the backdrop */
-.sequence-mask {
-  mask-image: linear-gradient(to bottom, transparent 0%, #000 14%, #000 86%, transparent 100%);
-}
