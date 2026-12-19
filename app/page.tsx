@@ -1,7 +1,9 @@
+import Image from "next/image";
 import Hero from "@/components/Hero";
 import ProjectsSection from "@/components/ProjectsSection";
 import SkillsSection from "@/components/SkillsSection";
 import { profile } from "@/content/profile";
+import photo from "@/public/profile.png";
 
 const nav = [
   { href: "#about", label: "About" },
@@ -66,17 +68,38 @@ export default function Home() {
                 <p key={p}>{p}</p>
               ))}
             </div>
-            <dl className="self-start rounded-2xl border border-line bg-ink-2/60">
-              {profile.facts.map((f, i) => (
-                <div
-                  key={f.label}
-                  className={`flex items-baseline justify-between gap-6 px-6 py-5 ${i ? "border-t border-line" : ""}`}
-                >
-                  <dt className="font-mono text-xs tracking-widest text-muted uppercase">{f.label}</dt>
-                  <dd className="text-right">{f.value}</dd>
-                </div>
-              ))}
-            </dl>
+            <div className="space-y-6 self-start lg:sticky lg:top-24">
+              <figure className="relative overflow-hidden rounded-2xl border border-line bg-ink-2/60">
+                <Image
+                  src={photo}
+                  alt={`Portrait of ${profile.name}`}
+                  placeholder="blur"
+                  sizes="(min-width: 1024px) 460px, (min-width: 640px) 80vw, 100vw"
+                  className="aspect-square w-full object-cover object-top"
+                />
+                <figcaption className="absolute inset-x-0 bottom-0 flex items-center justify-between gap-4 bg-linear-to-t from-ink via-ink/80 to-transparent px-6 pt-12 pb-5">
+                  <span>
+                    <span className="block text-xl font-bold">{profile.name}</span>
+                    <span className="block font-mono text-xs text-muted">{profile.role}</span>
+                  </span>
+                  <span className="flex shrink-0 items-center gap-2 rounded-full border border-phosphor/30 bg-ink/60 px-3 py-1 font-mono text-[11px] text-phosphor">
+                    <span className="live-dot size-1.5 rounded-full bg-phosphor" />
+                    open to work
+                  </span>
+                </figcaption>
+              </figure>
+              <dl className="rounded-2xl border border-line bg-ink-2/60">
+                {profile.facts.map((f, i) => (
+                  <div
+                    key={f.label}
+                    className={`flex items-baseline justify-between gap-6 px-6 py-5 ${i ? "border-t border-line" : ""}`}
+                  >
+                    <dt className="font-mono text-xs tracking-widest text-muted uppercase">{f.label}</dt>
+                    <dd className="text-right">{f.value}</dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
           </div>
         </section>
 
