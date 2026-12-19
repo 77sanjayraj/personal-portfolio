@@ -62,43 +62,43 @@ export default function Home() {
 
         <section id="about" className="mx-auto max-w-7xl scroll-mt-14 px-6 py-28 sm:px-10 sm:py-36">
           <SectionHead n="01" label="About" title="Final year, already building AI that ships." />
-          <div className="grid gap-12 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)]">
-            <div className="space-y-6 text-lg leading-relaxed text-paper/80 sm:text-xl">
-              {profile.about.map((p) => (
-                <p key={p}>{p}</p>
-              ))}
-            </div>
-            <div className="space-y-6 self-start lg:sticky lg:top-24">
+          <div className="grid gap-10 lg:grid-cols-[320px_minmax(0,1fr)] lg:gap-16">
+            <div className="mx-auto w-full max-w-[320px] space-y-4 self-start lg:mx-0">
               <figure className="relative overflow-hidden rounded-2xl border border-line bg-ink-2/60">
                 <Image
                   src={photo}
                   alt={`Portrait of ${profile.name}`}
                   placeholder="blur"
-                  sizes="(min-width: 1024px) 460px, (min-width: 640px) 80vw, 100vw"
+                  sizes="320px"
                   className="aspect-square w-full object-cover object-top"
                 />
-                <figcaption className="absolute inset-x-0 bottom-0 flex items-center justify-between gap-4 bg-linear-to-t from-ink via-ink/80 to-transparent px-6 pt-12 pb-5">
+                <figcaption className="absolute inset-x-0 bottom-0 flex items-center justify-between gap-4 bg-linear-to-t from-ink via-ink/80 to-transparent px-4 pt-10 pb-3">
                   <span>
-                    <span className="block text-xl font-bold">{profile.name}</span>
-                    <span className="block font-mono text-xs text-muted">{profile.role}</span>
+                    <span className="block text-base font-bold">{profile.name}</span>
+                    <span className="block font-mono text-[10px] text-muted">{profile.role}</span>
                   </span>
-                  <span className="flex shrink-0 items-center gap-2 rounded-full border border-phosphor/30 bg-ink/60 px-3 py-1 font-mono text-[11px] text-phosphor">
+                  <span className="flex shrink-0 items-center gap-1.5 rounded-full border border-phosphor/30 bg-ink/60 px-2 py-0.5 font-mono text-[10px] text-phosphor">
                     <span className="live-dot size-1.5 rounded-full bg-phosphor" />
                     open to work
                   </span>
                 </figcaption>
               </figure>
-              <dl className="rounded-2xl border border-line bg-ink-2/60">
+              <dl className="rounded-xl border border-line bg-ink-2/60 text-sm">
                 {profile.facts.map((f, i) => (
                   <div
                     key={f.label}
-                    className={`flex items-baseline justify-between gap-6 px-6 py-5 ${i ? "border-t border-line" : ""}`}
+                    className={`flex items-baseline justify-between gap-4 px-4 py-2.5 ${i ? "border-t border-line" : ""}`}
                   >
-                    <dt className="font-mono text-xs tracking-widest text-muted uppercase">{f.label}</dt>
+                    <dt className="shrink-0 font-mono text-[10px] tracking-widest text-muted uppercase">{f.label}</dt>
                     <dd className="text-right">{f.value}</dd>
                   </div>
                 ))}
               </dl>
+            </div>
+            <div className="space-y-6 text-lg leading-relaxed text-paper/80 sm:text-xl">
+              {profile.about.map((p) => (
+                <p key={p}>{p}</p>
+              ))}
             </div>
           </div>
         </section>
