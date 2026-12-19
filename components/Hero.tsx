@@ -1,8 +1,10 @@
 "use client";
 
 import dynamic from "next/dynamic";
+import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { profile } from "@/content/profile";
+import photo from "@/public/profile.png";
 import { useFontsReady, useInView, usePrefersReducedMotion } from "./three/helpers";
 import { FORMATIONS } from "./three/formations";
 
@@ -48,6 +50,18 @@ export default function Hero() {
       </div>
 
       <div className="pointer-events-none relative z-10 mx-auto flex h-full max-w-7xl flex-col justify-end px-6 pb-16 sm:px-10 md:justify-center md:pb-0">
+        <div className="relative mb-6 w-fit">
+          <Image
+            src={photo}
+            alt={`Portrait of ${profile.name}`}
+            placeholder="blur"
+            loading="eager"
+            fetchPriority="high"
+            sizes="(min-width: 640px) 112px, 88px"
+            className="size-22 rounded-full border-2 border-signal object-cover object-top shadow-[0_0_40px_-8px] shadow-signal/50 sm:size-28"
+          />
+          <span className="live-dot absolute right-1.5 bottom-1.5 size-3.5 rounded-full border-2 border-ink bg-phosphor sm:right-2 sm:bottom-2" />
+        </div>
         <p className="font-mono text-xs text-muted sm:text-sm">
           <span className="text-phosphor">~/{profile.name.split(" ")[0].toLowerCase()}</span> $ git commit -m
           &quot;first commit&quot;<span className="caret text-signal">▍</span>
