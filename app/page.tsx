@@ -5,6 +5,7 @@ import { profile } from "@/content/profile";
 
 const nav = [
   { href: "#about", label: "About" },
+  { href: "#experience", label: "Experience" },
   { href: "#skills", label: "Skills" },
   { href: "#projects", label: "Projects" },
   { href: "#education", label: "Education" },
@@ -58,7 +59,7 @@ export default function Home() {
         <Hero />
 
         <section id="about" className="mx-auto max-w-7xl scroll-mt-14 px-6 py-28 sm:px-10 sm:py-36">
-          <SectionHead n="01" label="About" title="Fresh out of the build — and ready to ship." />
+          <SectionHead n="01" label="About" title="Final year, already building AI that ships." />
           <div className="grid gap-12 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)]">
             <div className="space-y-6 text-lg leading-relaxed text-paper/80 sm:text-xl">
               {profile.about.map((p) => (
@@ -79,18 +80,42 @@ export default function Home() {
           </div>
         </section>
 
+        <section id="experience" className="mx-auto max-w-7xl scroll-mt-14 px-6 py-28 sm:px-10 sm:py-36">
+          <SectionHead n="02" label="Experience" title="Internship and training, so far." />
+          <div className="grid gap-6 md:grid-cols-2">
+            {profile.experience.map((x) => (
+              <article key={x.title} className="rounded-2xl border border-line bg-ink-2/60 p-7">
+                <p className="font-mono text-xs text-muted">{x.period}</p>
+                <h3 className="mt-3 text-2xl font-bold sm:text-3xl">{x.title}</h3>
+                <p className="mt-1 text-phosphor">
+                  {x.org}
+                  {x.place && <span className="text-muted"> · {x.place}</span>}
+                </p>
+                <ul className="mt-5 space-y-3">
+                  {x.points.map((pt) => (
+                    <li key={pt} className="flex gap-3 text-paper/75">
+                      <span className="mt-2.5 h-px w-4 shrink-0 bg-signal" />
+                      {pt}
+                    </li>
+                  ))}
+                </ul>
+              </article>
+            ))}
+          </div>
+        </section>
+
         <section id="skills" className="mx-auto max-w-7xl scroll-mt-14 px-6 py-28 sm:px-10 sm:py-36">
-          <SectionHead n="02" label="Skills" title="My toolkit, as a keyboard. Go on, press something." />
+          <SectionHead n="03" label="Skills" title="My toolkit, as a keyboard. Go on, press something." />
           <SkillsSection />
         </section>
 
         <section id="projects" className="mx-auto max-w-7xl scroll-mt-14 px-6 py-28 sm:px-10 sm:py-36">
-          <SectionHead n="03" label="Projects" title="Things I've built, on a ring you can spin." />
+          <SectionHead n="04" label="Projects" title="Things I've built, on a ring you can spin." />
           <ProjectsSection />
         </section>
 
         <section id="education" className="mx-auto max-w-7xl scroll-mt-14 px-6 py-28 sm:px-10 sm:py-36">
-          <SectionHead n="04" label="Education" title="Where the foundations came from." />
+          <SectionHead n="05" label="Education" title="Where the foundations came from." />
           <ol className="relative border-l border-line">
             {profile.education.map((e) => (
               <li key={e.title + e.period} className="relative pb-12 pl-8 last:pb-0 sm:pl-12">
@@ -102,11 +127,36 @@ export default function Home() {
               </li>
             ))}
           </ol>
+
+          <div className="mt-20 grid gap-12 lg:grid-cols-2">
+            <div>
+              <h3 className="font-mono text-xs tracking-widest text-muted uppercase">Certifications</h3>
+              <ul className="mt-6 divide-y divide-line rounded-2xl border border-line bg-ink-2/60">
+                {profile.certifications.map((c) => (
+                  <li key={c.title} className="px-6 py-4">
+                    <p>{c.title}</p>
+                    {c.issuer && <p className="mt-1 font-mono text-xs text-phosphor">{c.issuer}</p>}
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <div>
+              <h3 className="font-mono text-xs tracking-widest text-muted uppercase">Achievements</h3>
+              <ul className="mt-6 space-y-4">
+                {profile.achievements.map((a) => (
+                  <li key={a} className="flex gap-3 text-lg text-paper/80">
+                    <span className="mt-3 h-px w-4 shrink-0 bg-signal" />
+                    {a}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
         </section>
 
         <section id="contact" className="mx-auto max-w-7xl scroll-mt-14 px-6 py-28 sm:px-10 sm:py-40">
           <div className="flex items-center gap-4 font-mono text-xs tracking-widest text-muted uppercase">
-            <span className="text-signal">05</span>
+            <span className="text-signal">06</span>
             <span>Contact</span>
             <span className="h-px flex-1 bg-line" />
           </div>
@@ -116,7 +166,7 @@ export default function Home() {
             first hire<span className="text-signal">?</span>
           </h2>
           <p className="mt-8 max-w-xl text-xl text-paper/75">
-            I&apos;m available for full-time entry-level roles and internships. The fastest way to reach me is email.
+            I&apos;m available for AI Engineering, Machine Learning and Software Development roles and internships. The fastest way to reach me is email.
           </p>
           <div className="mt-10 flex flex-wrap items-center gap-4">
             <a

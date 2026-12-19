@@ -15,7 +15,7 @@ export default function SkillsSection() {
   const wrap = useRef<HTMLDivElement>(null);
   const inView = useInView(wrap);
   const fontsReady = useFontsReady();
-  const [selected, setSelected] = useState(4); // start on React
+  const [selected, setSelected] = useState(4); // start on Machine Learning
   const [pressTick, setPressTick] = useState(0);
   const [spaceTick, setSpaceTick] = useState(0);
 

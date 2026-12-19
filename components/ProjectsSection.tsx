@@ -46,7 +46,7 @@ export default function ProjectsSection() {
             <span className="text-signal">{String(active + 1).padStart(2, "0")}</span> /{" "}
             {String(projects.length).padStart(2, "0")}
           </span>
-          <span>{p.year}</span>
+          {p.year && <span>{p.year}</span>}
         </div>
         <h3 className="mt-3 text-4xl leading-tight font-bold tracking-tight sm:text-5xl">{p.title}</h3>
         <p className="mt-4 text-lg leading-relaxed text-paper/80">{p.summary}</p>

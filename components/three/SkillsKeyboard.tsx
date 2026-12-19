@@ -11,11 +11,12 @@ const UNIT = 1.12;
 const CAP_H = 0.42;
 
 const capColor: Record<Skill["group"], { bg: string; fg: string; sub: string }> = {
-  Frontend: { bg: PALETTE.paper, fg: PALETTE.ink, sub: "#6d6a64" },
+  "AI / ML": { bg: PALETTE.paper, fg: PALETTE.ink, sub: "#6d6a64" },
+  GenAI: { bg: PALETTE.signal, fg: PALETTE.ink, sub: "#7a2d0c" },
   Language: { bg: "#2b2e36", fg: PALETTE.paper, sub: PALETTE.muted },
-  Backend: { bg: "#2b2e36", fg: PALETTE.paper, sub: PALETTE.muted },
+  Framework: { bg: "#2b2e36", fg: PALETTE.paper, sub: PALETTE.muted },
   Tooling: { bg: "#2b2e36", fg: PALETTE.phosphor, sub: PALETTE.muted },
-  "3D": { bg: PALETTE.signal, fg: PALETTE.ink, sub: "#7a2d0c" },
+  Web: { bg: "#2b2e36", fg: PALETTE.phosphor, sub: PALETTE.muted },
 };
 
 function useKeyTexture(skill: Skill) {

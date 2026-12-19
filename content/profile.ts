@@ -1,29 +1,34 @@
 /**
  * Everything personal on the site lives in this one file.
- *
- * Lines marked `TODO` are placeholders: replace them with your real details
- * before you publish. Everything else is derived from what is known so far
- * (your name, and the fact that this portfolio is built with React,
- * Next.js, TypeScript, Tailwind and three.js).
+ * Content is taken from the résumé in /public/resume.pdf.
  */
 
 export type Skill = {
   /** Keyboard key that presses this keycap (single character, A–Z or 0–9). */
   key: string;
   name: string;
-  group: "Frontend" | "Backend" | "Language" | "Tooling" | "3D";
+  group: "Language" | "AI / ML" | "GenAI" | "Framework" | "Tooling" | "Web";
   /** Short honest line: where or how you have used it. */
   note: string;
 };
 
 export type Project = {
   title: string;
-  year: string;
+  /** Shown on the card; leave out when there is no date to show. */
+  year?: string;
   summary: string;
   stack: string[];
   /** What you personally did / learned. */
   highlights: string[];
   links: { label: string; href: string }[];
+};
+
+export type ExperienceItem = {
+  period: string;
+  title: string;
+  org: string;
+  place?: string;
+  points: string[];
 };
 
 export type EducationItem = {
@@ -36,105 +41,166 @@ export type EducationItem = {
 export const profile = {
   name: "Sanjay Raj D",
   initials: "SD",
-  role: "Software Developer",
-  status: "Fresher · open to entry-level roles",
-  location: "Ariyalur, Tamil Nadu", // TODO
-  email: "sanjayraj.d007@gmail.com", // TODO
+  role: "AI Engineer · Machine Learning Engineer",
+  status: "Final-year B.Tech (AI & Data Science) · open to AI / ML roles",
+  location: "Ariyalur, Tamil Nadu",
+  email: "sanjayraj.d007@gmail.com",
   links: {
-    github: "https://github.com/77sanjayraj", // TODO
-    linkedin: "https://www.linkedin.com/in/sanjayraj7/", // TODO
-    resume: "/resume.pdf", // TODO: drop your resume into /public/resume.pdf
+    github: "https://github.com/77sanjayraj",
+    linkedin: "https://www.linkedin.com/in/sanjayraj-ai",
+    resume: "/resume.pdf",
   },
 
-  headline: "I build interfaces you can touch.",
+  headline: "I build AI that sees, reads and flags what matters.",
   intro:
-    "I'm a fresh graduate starting my career in software development. I enjoy turning ideas into working, interactive things — this page included.",
+    "Final-year B.Tech student in Artificial Intelligence and Data Science, with NLP internship experience and hands-on AI projects in healthcare, deepfake detection, fraud detection and spam filtering.",
 
   about: [
-    "I'm at the start of my journey as a developer, which means I'm hungry to learn, quick to pick up new tools, and happiest when I'm shipping something real.",
-    "I like the frontend most: React, TypeScript and a bit of three.js, as you can probably tell. I care about pages that load fast, read clearly and feel good to use.",
-    "I'm looking for a first role where I can work alongside experienced engineers, take ownership of small features early, and grow into larger ones.", // TODO: make this yours
+    "I'm a final-year B.Tech student in Artificial Intelligence and Data Science at Kongunadu College of Engineering and Technology, working mostly in Python and Java.",
+    "My projects sit where AI meets real problems: a point-of-care PCOS screening kit for rural healthcare, real-time deepfake detection with YOLO, and machine-learning systems that catch financial fraud and spam. Our PCOS kit team won the YUTRY 2026 Overall Championship.",
+    "I'm looking for an AI Engineering, Machine Learning or Software Development role where I can ship models into real products and keep learning from experienced engineers.",
   ],
 
   facts: [
-    { label: "Status", value: "Fresher, available now" },
-    { label: "Focus", value: "Frontend & web development" },
-    { label: "Based in", value: "Ariyalur, Tamil Nadu" }, // TODO
-    { label: "Degree", value: "Bachelor of Technology" }, // TODO
+    { label: "Status", value: "Final year · graduating 2027" },
+    { label: "Focus", value: "AI / Machine Learning" },
+    { label: "Degree", value: "B.Tech, AI & Data Science" },
+    { label: "CGPA", value: "7.5 / 10" },
+    { label: "Languages", value: "Tamil · English · Japanese (N5)" },
+    { label: "Based in", value: "Ariyalur, Tamil Nadu" },
   ],
 
+  experience: [
+    {
+      period: "Jun 2025 – Jul 2025",
+      title: "Natural Language Processing (NLP) Intern",
+      org: "Sun Software Solutions",
+      place: "Coimbatore, Tamil Nadu",
+      points: [
+        "Worked on NLP tasks including text preprocessing, tokenization and classification of unstructured text data as part of the AI/ML project team.",
+        "Applied machine learning algorithms to train and evaluate text classification models, contributing to improved model accuracy on assigned datasets.",
+      ],
+    },
+    {
+      period: "Jan 2025 – Feb 2025",
+      title: "Web Development Training",
+      org: "Adaovi",
+      points: [
+        "Developed responsive web pages and interactive user interfaces using HTML, CSS and JavaScript.",
+        "Applied modern front-end design principles and UI practices to improve layout structure and user experience.",
+      ],
+    },
+  ] satisfies ExperienceItem[],
+
   skills: [
-    { key: "H", name: "HTML", group: "Frontend", note: "Semantic, accessible markup is where every page I build starts." },
-    { key: "C", name: "CSS", group: "Frontend", note: "Layouts with grid and flexbox, responsive design, motion." },
-    { key: "J", name: "JavaScript", group: "Language", note: "The language I reach for first — DOM, async, modern ES features." },
-    { key: "T", name: "TypeScript", group: "Language", note: "Typed components and data — this whole site is written in it." },
-    { key: "R", name: "React", group: "Frontend", note: "Components, hooks and state. This portfolio is a React app." },
-    { key: "N", name: "Next.js", group: "Frontend", note: "App Router, server and client components, static rendering." },
-    { key: "W", name: "Tailwind", group: "Frontend", note: "Utility-first styling for building UIs quickly and consistently." },
-    { key: "3", name: "Three.js", group: "3D", note: "Interactive WebGL scenes with React Three Fiber — every 3D piece on this page." },
-    { key: "G", name: "Git", group: "Tooling", note: "Branches, commits, pull requests — working the way teams do." },
-    { key: "O", name: "Node.js", group: "Backend", note: "Scripts, simple APIs and tooling on the server side." }, // TODO: keep only what you know
-    { key: "S", name: "SQL", group: "Backend", note: "Querying and modelling relational data." }, // TODO
-    { key: "P", name: "Python", group: "Language", note: "Problem solving and small automation scripts." }, // TODO
+    { key: "P", name: "Python", group: "Language", note: "My main language — every ML, NLP and computer-vision project I've built is written in it." },
+    { key: "J", name: "Java", group: "Language", note: "Object-oriented programming and problem solving." },
+    { key: "S", name: "SQL", group: "Language", note: "Querying and modelling relational data in MySQL." },
+    { key: "G", name: "Git", group: "Tooling", note: "Git and GitHub for version control and team projects, alongside AI assistants like ChatGPT and Claude." },
+    { key: "M", name: "Machine Learning", group: "AI / ML", note: "Anomaly detection, predictive modelling and classification — used in FraudGuard AI and SpamGuard AI." },
+    { key: "N", name: "NLP", group: "AI / ML", note: "Text preprocessing, tokenization and text classification — from my internship and SpamGuard AI." },
+    { key: "Y", name: "YOLO", group: "AI / ML", note: "Object detection and real-time video analysis — the core of my deepfake detection system." },
+    { key: "T", name: "TensorFlow", group: "Framework", note: "Building and training deep learning models." },
+    { key: "O", name: "PyTorch", group: "Framework", note: "Deep learning models for computer vision." },
+    { key: "L", name: "LangChain", group: "GenAI", note: "LangChain and LangGraph for AI agents and LLM workflows — IBM-certified in Agentic AI." },
+    { key: "H", name: "Hugging Face", group: "GenAI", note: "Transformers, Gradio demos and prompt engineering — Hugging Face Generative AI specialization." },
+    { key: "W", name: "HTML/CSS/JS", group: "Web", note: "Responsive pages and interactive UIs, from my web development training at Adaovi." },
   ] satisfies Skill[],
 
   projects: [
+    {
+      title: "AI-Based PCOS Biosensing Kit",
+      year: "2026",
+      summary:
+        "A portable point-of-care kit, built by a 3-member team, that monitors hormonal imbalance for rural healthcare. It won the YUTRY 2026 Overall Championship (Health Tech).",
+      stack: ["ESP32-S3", "EIS", "AI", "Web"],
+      highlights: [
+        "Co-developed the portable point-of-care kit prototype",
+        "AI-based PCOS risk assessment model and a clinical PCOS digital screening web platform",
+        "Graphene-based screen-printed electrodes for AMH detection, tested in buffer solution",
+      ],
+      links: [{ label: "Live", href: "https://clinica-pcos.netlify.app" }],
+    },
+    {
+      title: "Real-Time Deepfake Detection System",
+      summary:
+        "Detects manipulated faces in live video by combining YOLO object detection with deep learning models, for digital media authentication.",
+      stack: ["Python", "YOLO", "Computer Vision", "Deep Learning"],
+      highlights: [
+        "Integrated YOLO-based object detection with deep learning models to analyse live video frames",
+        "Face-swap detection logic that flags manipulated video content",
+      ],
+      links: [],
+    },
+    {
+      title: "FraudGuard AI",
+      summary:
+        "A machine-learning financial fraud detection system that uses anomaly detection to flag suspicious transactions in real time.",
+      stack: ["Python", "Machine Learning", "Anomaly Detection"],
+      highlights: [
+        "Anomaly detection techniques to identify suspicious financial transactions in real time",
+        "Feature-driven detection logic that separates fraudulent patterns from legitimate activity",
+      ],
+      links: [],
+    },
+    {
+      title: "SpamGuard AI",
+      summary:
+        "A spam email classifier that combines NLP techniques with machine learning to keep unwanted messages out of the inbox.",
+      stack: ["Python", "NLP", "Machine Learning"],
+      highlights: [
+        "Combined natural language processing with machine learning classification",
+        "Trained and tuned models to reliably separate spam from legitimate email",
+      ],
+      links: [],
+    },
     {
       title: "This 3D portfolio",
       year: "2026",
       summary:
         "A personal site with three interactive WebGL scenes: a particle hero that reacts to the cursor, a playable skills keyboard and a draggable project ring.",
-      stack: ["Next.js", "React", "TypeScript", "three.js", "R3F"],
+      stack: ["Next.js", "React", "TypeScript", "three.js"],
       highlights: [
         "Instanced rendering of hundreds of cubes with a hand-written spring simulation",
         "3D scenes load only in the browser and pause when scrolled off screen",
         "Physical keyboard and arrow-key support alongside mouse and touch",
       ],
-      links: [{ label: "Source", href: "https://github.com/your-handle/portfolio" }], // TODO
-    },
-    {
-      title: "Your project title", // TODO
-      year: "2025",
-      summary:
-        "One or two sentences on what it does and who it's for. Final-year projects, hackathon builds and personal tools all count.",
-      stack: ["React", "Node.js", "SQL"],
-      highlights: [
-        "The part you built yourself",
-        "A problem you hit and how you solved it",
-        "A result: users, speed, grade, prize",
-      ],
-      links: [{ label: "Live", href: "#" }, { label: "Source", href: "#" }],
-    },
-    {
-      title: "Another project", // TODO
-      year: "2025",
-      summary: "Keep these short — recruiters skim. Lead with the outcome, then the tech.",
-      stack: ["Python", "Git"],
-      highlights: ["What you built", "What you learned"],
-      links: [{ label: "Source", href: "#" }],
-    },
-    {
-      title: "Mini project", // TODO
-      year: "2024",
-      summary: "Smaller builds are fine too: a clone you made better, a CLI tool, a course capstone.",
-      stack: ["JavaScript", "CSS"],
-      highlights: ["What makes it interesting"],
-      links: [{ label: "Source", href: "#" }],
+      links: [{ label: "Source", href: "https://github.com/77sanjayraj/personal-portfolio" }],
     },
   ] satisfies Project[],
 
   education: [
     {
-      period: "20XX – 20XX", // TODO
-      title: "Your degree",
-      place: "Your college / university",
-      detail: "Relevant coursework, final-year project, or grade.",
+      period: "Aug 2023 – Aug 2027",
+      title: "B.Tech, Artificial Intelligence and Data Science",
+      place: "Kongunadu College of Engineering and Technology · Tiruchirappalli",
+      detail: "CGPA: 7.5 / 10",
     },
     {
-      period: "20XX", // TODO
-      title: "Certification or course",
-      place: "Issuer",
-      detail: "Something you completed outside the classroom.",
+      period: "2022 – 2023",
+      title: "Higher Secondary Certificate (HSC)",
+      place: "Sowdambikaa Higher Secondary School · Thuraiyur",
+      detail: "Score: 74%",
+    },
+    {
+      period: "2020 – 2021",
+      title: "Secondary School Leaving Certificate (SSLC)",
+      place: "Swami Higher Secondary School · Keelapalur",
+      detail: "All Pass batch (COVID-19)",
     },
   ] satisfies EducationItem[],
+
+  certifications: [
+    { title: "Agentic AI with LangChain and LangGraph", issuer: "IBM" },
+    { title: "Generative AI Development with Hugging Face (Specialization, 3 courses)", issuer: "Hugging Face" },
+    { title: "Google Prompting Essentials (Specialization, 4 courses)", issuer: "Google · Coursera, 2026" },
+    { title: "The Complete Claude Code & Claude Cowork Masterclass (Specialization, 5 courses)", issuer: "Stemplicity" },
+    { title: "Japanese Language Proficiency Test (JLPT N5)", issuer: "JLPT" },
+    { title: "Python for AI & Machine Learning" },
+  ],
+
+  achievements: [
+    "Won the YUTRY 2026 Overall Championship with the AI-based PCOS biosensing kit.",
+    "Recognised across multiple hackathons and project expos for technical execution and leadership in team-based AI project delivery.",
+  ],
 };

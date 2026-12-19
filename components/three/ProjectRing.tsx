@@ -44,7 +44,7 @@ function useCardTexture(project: Project, index: number) {
       ctx.fillStyle = PALETTE.muted;
       ctx.font = `500 26px ${mono}`;
       ctx.textAlign = "right";
-      ctx.fillText(project.year, w - 36, 64);
+      if (project.year) ctx.fillText(project.year, w - 36, 64);
       ctx.textAlign = "left";
 
       ctx.fillStyle = PALETTE.paper;
