@@ -55,8 +55,8 @@ export default function Hero() {
         <h1 className="mt-5 text-[clamp(3.2rem,11vw,9.5rem)] leading-[0.85] font-extrabold tracking-[-0.04em]">
           {profile.name.split(" ").map((part, i) => (
             <span key={i} className="block">
-              {part}
-              {i === profile.name.split(" ").length - 1 && <span className="text-signal">.</span>}
+              {part.replace(/\.$/, "")}
+              {part.endsWith(".") && <span className="text-signal">.</span>}
             </span>
           ))}
         </h1>

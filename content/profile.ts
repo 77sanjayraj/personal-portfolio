@@ -39,8 +39,8 @@ export type EducationItem = {
 };
 
 export const profile = {
-  name: "Sanjay Raj D",
-  initials: "SD",
+  name: "SANJAY RAJ. D",
+  initials: "SR",
   role: "AI Engineer · Machine Learning Engineer",
   status: "Final-year B.Tech (AI & Data Science) · open to AI / ML roles",
   location: "Ariyalur, Tamil Nadu",
