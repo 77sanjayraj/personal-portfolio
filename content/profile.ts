@@ -109,8 +109,8 @@ export const profile = {
 
   skills: [
     { key: "P", name: "Python", group: "Language", note: "My main language — every ML, NLP and computer-vision project I've built is written in it." },
-    { key: "J", name: "Java", group: "Language", note: "Object-oriented programming and problem solving." },
-    { key: "S", name: "SQL", group: "Language", note: "Querying and modelling relational data in MySQL." },
+    { key: "J", name: "Java", group: "Language", note: "Object-oriented programming with classes, inheritance, interfaces and collections, plus solving data-structure and algorithm problems." },
+    { key: "S", name: "SQL", group: "Language", note: "Designing relational tables in MySQL and writing queries with joins, filters and aggregates to store, clean and analyse data for ML projects." },
     { key: "G", name: "Git", group: "Tooling", note: "Git and GitHub for version control and team projects, alongside AI assistants like ChatGPT and Claude." },
     { key: "M", name: "Machine Learning", group: "AI / ML", note: "Anomaly detection, predictive modelling and classification — used in FraudGuard AI and SpamGuard AI." },
     { key: "N", name: "NLP", group: "AI / ML", note: "Text preprocessing, tokenization and text classification — from my internship and SpamGuard AI." },
