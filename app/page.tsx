@@ -1,4 +1,5 @@
 import Image from "next/image";
+import CertificatesSection from "@/components/CertificatesSection";
 import Hero from "@/components/Hero";
 import ProjectsSection from "@/components/ProjectsSection";
 import SkillsSection from "@/components/SkillsSection";
@@ -152,17 +153,7 @@ export default function Home() {
           </ol>
 
           <div className="mt-16 grid gap-12 lg:grid-cols-2">
-            <div>
-              <h3 className="font-mono text-xs tracking-widest text-muted uppercase">Certifications</h3>
-              <ul className="mt-6 divide-y divide-line rounded-2xl border border-line bg-ink-2/60">
-                {profile.certifications.map((c) => (
-                  <li key={c.title} className="px-6 py-4">
-                    <p>{c.title}</p>
-                    {c.issuer && <p className="mt-1 font-mono text-xs text-phosphor">{c.issuer}</p>}
-                  </li>
-                ))}
-              </ul>
-            </div>
+            <CertificatesSection items={profile.certifications} />
             <div>
               <h3 className="font-mono text-xs tracking-widest text-muted uppercase">Achievements</h3>
               <ul className="mt-6 space-y-4">

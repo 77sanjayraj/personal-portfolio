@@ -3,6 +3,12 @@
  * Content is taken from the résumé in /public/resume.pdf.
  */
 
+import type { StaticImageData } from "next/image";
+import certClaudeCode from "@/public/certificates/claude-code.webp";
+import certGooglePrompting from "@/public/certificates/google-prompting.webp";
+import certHuggingFace from "@/public/certificates/huggingface-genai.webp";
+import certIbmAgentic from "@/public/certificates/ibm-agentic-ai.webp";
+
 export type Skill = {
   /** Keyboard key that presses this keycap (single character, A–Z or 0–9). */
   key: string;
@@ -36,6 +42,15 @@ export type EducationItem = {
   title: string;
   place: string;
   detail: string;
+};
+
+export type Certification = {
+  title: string;
+  issuer?: string;
+  /** Certificate image in /public/certificates; makes the row open the viewer. */
+  image?: StaticImageData;
+  /** Public verification link from the issuer. */
+  verify?: string;
 };
 
 export const profile = {
@@ -191,13 +206,33 @@ export const profile = {
   ] satisfies EducationItem[],
 
   certifications: [
-    { title: "Agentic AI with LangChain and LangGraph", issuer: "IBM" },
-    { title: "Generative AI Development with Hugging Face (Specialization, 3 courses)", issuer: "Hugging Face" },
-    { title: "Google Prompting Essentials (Specialization, 4 courses)", issuer: "Google · Coursera, 2026" },
-    { title: "The Complete Claude Code & Claude Cowork Masterclass (Specialization, 5 courses)", issuer: "Stemplicity" },
+    {
+      title: "Agentic AI with LangChain and LangGraph",
+      issuer: "IBM · Coursera, Dec 2026",
+      image: certIbmAgentic,
+      verify: "https://coursera.org/verify/U6YEB2XTNDZ1",
+    },
+    {
+      title: "Generative AI Development with Hugging Face (Specialization, 3 courses)",
+      issuer: "Hugging Face · Coursera, Dec 2026",
+      image: certHuggingFace,
+      verify: "https://coursera.org/verify/specialization/GKMETMK3HSMM",
+    },
+    {
+      title: "Google Prompting Essentials (Specialization, 4 courses)",
+      issuer: "Google · Coursera, Dec 2026",
+      image: certGooglePrompting,
+      verify: "https://coursera.org/verify/specialization/JO3VTDKUPSP0",
+    },
+    {
+      title: "The Complete Claude Code & Claude Cowork Masterclass (Specialization, 5 courses)",
+      issuer: "Stemplicity · Coursera, Dec 2026",
+      image: certClaudeCode,
+      verify: "https://coursera.org/verify/specialization/TT5GVY2F2PYG",
+    },
     { title: "Japanese Language Proficiency Test (JLPT N5)", issuer: "JLPT" },
     { title: "Python for AI & Machine Learning" },
-  ],
+  ] as Certification[],
 
   achievements: [
     "Won the YUTRY 2026 Overall Championship with the AI-based PCOS biosensing kit.",
