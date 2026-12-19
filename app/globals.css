@@ -85,13 +85,7 @@ body {
     transform: translate3d(22vw, -18vh, 0) scale(0.9);
   }
 }
-/* glass card, as used on the hero stats */
-.glass {
-  border: 1px solid rgb(255 255 255 / 0.1);
-  background: rgb(20 10 12 / 0.45);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-}
+
 
 ::selection {
   background: var(--signal);
@@ -145,12 +139,3 @@ body {
   }
 }
 
-/* hero portrait: fade every edge into the backdrop */
-.portrait-mask {
-  mask-image:
-    linear-gradient(to right, transparent 0%, #000 32%),
-    linear-gradient(to top, transparent 0%, #000 28%),
-    radial-gradient(ellipse 75% 85% at 62% 40%, #000 50%, transparent 85%);
-  mask-composite: intersect;
-  -webkit-mask-composite: source-in;
-}

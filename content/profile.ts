@@ -61,16 +61,6 @@ export const profile = {
     "I'm looking for an AI Engineering, Machine Learning or Software Development role where I can ship models into real products and keep learning from experienced engineers.",
   ],
 
-  /** Glass cards floating beside the hero portrait. */
-  stats: [
-    { label: "YUTRY 2026", value: "Champion" },
-    { label: "AI projects built", value: "4" },
-    { label: "Certifications", value: "6" },
-  ],
-
-  /** Numbered strip along the bottom of the hero. */
-  focus: ["Machine Learning", "NLP", "Computer Vision", "Generative AI"],
-
   facts: [
     { label: "Status", value: "Final year · graduating 2027" },
     { label: "Focus", value: "AI / Machine Learning" },
