@@ -47,7 +47,7 @@ export default function Hero() {
         )}
       </div>
 
-      <div className="pointer-events-none relative z-10 mx-auto flex h-full max-w-7xl flex-col justify-end px-6 pb-16 sm:px-12 lg:px-20 md:justify-center md:pb-0">
+      <div className="pointer-events-none relative z-10 mx-auto flex h-full max-w-7xl flex-col justify-end px-6 pb-16 sm:px-12 lg:px-12 md:justify-center md:pb-0">
         <p className="font-mono text-xs text-muted sm:text-sm">
           <span className="text-phosphor">~/{profile.name.split(" ")[0].toLowerCase()}</span> $ git commit -m
           &quot;first commit&quot;<span className="caret text-signal">▍</span>

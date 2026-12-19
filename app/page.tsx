@@ -33,7 +33,7 @@ export default function Home() {
   return (
     <>
       <nav className="fixed inset-x-0 top-0 z-50 border-b border-line/60 bg-ink/70 backdrop-blur-md">
-        <div className="mx-auto flex h-14 max-w-7xl items-center gap-6 px-6 sm:px-12 lg:px-20">
+        <div className="mx-auto flex h-14 max-w-7xl items-center gap-6 px-6 sm:px-12 lg:px-12">
           <a href="#top" className="font-mono text-sm font-bold">
             {profile.initials}
             <span className="text-signal">/</span>
@@ -60,7 +60,7 @@ export default function Home() {
       <main>
         <Hero />
 
-        <section id="about" className="mx-auto max-w-7xl scroll-mt-14 px-6 py-16 sm:px-12 sm:py-20 lg:px-20 lg:py-24">
+        <section id="about" className="mx-auto max-w-7xl scroll-mt-14 px-6 py-16 sm:px-12 sm:py-20 lg:px-12 lg:py-24">
           <SectionHead n="01" label="About" title="Final year, already building AI that ships." />
           <div className="grid gap-10 lg:grid-cols-[320px_minmax(0,1fr)] lg:gap-16">
             <div className="mx-auto w-full max-w-[320px] space-y-4 self-start lg:mx-0">
@@ -103,7 +103,7 @@ export default function Home() {
           </div>
         </section>
 
-        <section id="experience" className="mx-auto max-w-7xl scroll-mt-14 px-6 py-16 sm:px-12 sm:py-20 lg:px-20 lg:py-24">
+        <section id="experience" className="mx-auto max-w-7xl scroll-mt-14 px-6 py-16 sm:px-12 sm:py-20 lg:px-12 lg:py-24">
           <SectionHead n="02" label="Experience" title="Internship and training, so far." />
           <div className="grid gap-6 md:grid-cols-2">
             {profile.experience.map((x) => (
@@ -127,17 +127,17 @@ export default function Home() {
           </div>
         </section>
 
-        <section id="skills" className="mx-auto max-w-7xl scroll-mt-14 px-6 py-16 sm:px-12 sm:py-20 lg:px-20 lg:py-24">
+        <section id="skills" className="mx-auto max-w-7xl scroll-mt-14 px-6 py-16 sm:px-12 sm:py-20 lg:px-12 lg:py-24">
           <SectionHead n="03" label="Skills" title="My toolkit, as a keyboard. Go on, press something." />
           <SkillsSection />
         </section>
 
-        <section id="projects" className="mx-auto max-w-7xl scroll-mt-14 px-6 py-16 sm:px-12 sm:py-20 lg:px-20 lg:py-24">
+        <section id="projects" className="mx-auto max-w-7xl scroll-mt-14 px-6 py-16 sm:px-12 sm:py-20 lg:px-12 lg:py-24">
           <SectionHead n="04" label="Projects" title="Things I've built, on a ring you can spin." />
           <ProjectsSection />
         </section>
 
-        <section id="education" className="mx-auto max-w-7xl scroll-mt-14 px-6 py-16 sm:px-12 sm:py-20 lg:px-20 lg:py-24">
+        <section id="education" className="mx-auto max-w-7xl scroll-mt-14 px-6 py-16 sm:px-12 sm:py-20 lg:px-12 lg:py-24">
           <SectionHead n="05" label="Education" title="Where the foundations came from." />
           <ol className="relative border-l border-line">
             {profile.education.map((e) => (
@@ -177,7 +177,7 @@ export default function Home() {
           </div>
         </section>
 
-        <section id="contact" className="mx-auto max-w-7xl scroll-mt-14 px-6 py-16 sm:px-12 sm:py-24 lg:px-20 lg:py-28">
+        <section id="contact" className="mx-auto max-w-7xl scroll-mt-14 px-6 py-16 sm:px-12 sm:py-24 lg:px-12 lg:py-28">
           <div className="flex items-center gap-4 font-mono text-xs tracking-widest text-muted uppercase">
             <span className="text-signal">06</span>
             <span>Contact</span>
@@ -225,7 +225,7 @@ export default function Home() {
       </main>
 
       <footer className="border-t border-line">
-        <div className="mx-auto flex max-w-7xl flex-wrap justify-between gap-4 px-6 py-8 font-mono text-xs text-muted sm:px-12 lg:px-20">
+        <div className="mx-auto flex max-w-7xl flex-wrap justify-between gap-4 px-6 py-8 font-mono text-xs text-muted sm:px-12 lg:px-12">
           <span>
             © {profile.name} · {profile.location}
           </span>
