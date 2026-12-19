@@ -39,7 +39,7 @@ export type EducationItem = {
 };
 
 export const profile = {
-  name: "SANJAY RAJ. D",
+  name: "SANJAY RAJ.D",
   initials: "SR",
   role: "AI Engineer · Machine Learning Engineer",
   status: "Final-year B.Tech (AI & Data Science) · open to AI / ML roles",

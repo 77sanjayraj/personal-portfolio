@@ -1,7 +1,7 @@
 "use client";
 
 import dynamic from "next/dynamic";
-import { useEffect, useRef, useState } from "react";
+import { Fragment, useEffect, useRef, useState } from "react";
 import { profile } from "@/content/profile";
 import { useFontsReady, useInView, usePrefersReducedMotion } from "./three/helpers";
 import { FORMATIONS } from "./three/formations";
@@ -55,8 +55,12 @@ export default function Hero() {
         <h1 className="mt-5 text-[clamp(3.2rem,11vw,9.5rem)] leading-[0.85] font-extrabold tracking-[-0.04em]">
           {profile.name.split(" ").map((part, i) => (
             <span key={i} className="block">
-              {part.replace(/\.$/, "")}
-              {part.endsWith(".") && <span className="text-signal">.</span>}
+              {part.split(".").map((seg, j) => (
+                <Fragment key={j}>
+                  {j > 0 && <span className="text-signal">.</span>}
+                  {seg}
+                </Fragment>
+              ))}
             </span>
           ))}
         </h1>
